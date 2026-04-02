@@ -185,6 +185,19 @@
   .logo-text span.blue { color: var(--blue-electric); }
   .logo-text span.silver { background: var(--gradient-silver); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 
+  .logo-img {
+    height: 44px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    /* El logo tiene fondo negro — encaja perfectamente con el header oscuro */
+  }
+
+  .footer-logo-img {
+    height: 52px;
+    margin-bottom: 4px;
+  }
+
   nav {
     display: flex;
     gap: 8px;
@@ -2175,9 +2188,7 @@
   <div class="container">
     <div class="header-inner">
       <a href="#inicio" class="logo">
-        <div class="logo-text">
-          <span class="silver">WEB</span><span class="blue">360</span><span class="silver">XPRESS</span>
-        </div>
+        <img src="URL_LOGO" alt="Web360Xpress" class="logo-img">
       </a>
       <nav>
         <a href="#inicio">Inicio</a>
@@ -2755,7 +2766,7 @@
       <p class="section-subtitle">Todo lo que necesitas saber antes de dar el paso.</p>
     </div>
     <div class="faq-list">
-      <div class="faq-item open">
+      <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">
           <span>¿Para qué tipos de negocios hacéis webs?</span>
           <div class="faq-arrow">
@@ -2854,9 +2865,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="logo-text" style="font-size:1.2rem;">
-          <span class="silver">WEB</span><span class="blue">360</span><span class="silver">XPRESS</span>
-        </div>
+        <img src="URL_LOGO" alt="Web360Xpress" class="logo-img footer-logo-img">
         <p>Diseño web profesional para negocios de servicios. Webs que generan confianza y captan clientes.</p>
         <div class="social-links">
           <!-- Instagram -->
@@ -2973,29 +2982,23 @@
     const btnNext    = carousel.querySelector('.carousel-next');
     const interval   = parseInt(carousel.dataset.interval) || 3500;
 
-    // Filtrar solo imágenes con URL real (ignorar placeholders)
     const allImgs = Array.from(track.querySelectorAll('img'));
     const imgs = allImgs.filter(img => {
       const src = img.getAttribute('src') || '';
       return src && !src.startsWith('URL_CAROUSEL');
     });
 
-    // Ocultar placeholders sobrantes
     allImgs.forEach(img => {
       if (!imgs.includes(img)) img.style.display = 'none';
     });
 
-    // Si no hay imágenes reales, mostrar estado vacío y salir
     if (imgs.length === 0) {
-      track.innerHTML = '<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:rgba(255,255,255,0.2);font-family:Sora,sans-serif;font-size:0.8rem;letter-spacing:0.05em;text-transform:uppercase;">'
-        + '<svg width="32" height="32" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M3 16l5-5 4 4 3-3 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-        + 'Pega las URLs del carrusel</div>';
+      track.innerHTML = '<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:rgba(255,255,255,0.2);font-family:Sora,sans-serif;font-size:0.8rem;letter-spacing:0.05em;text-transform:uppercase;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M3 16l5-5 4 4 3-3 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Pega las URLs del carrusel</div>';
       btnPrev.style.display = 'none';
       btnNext.style.display = 'none';
       return;
     }
 
-    // Si solo hay 1 imagen, ocultar controles
     if (imgs.length === 1) {
       btnPrev.style.display = 'none';
       btnNext.style.display = 'none';
@@ -3004,7 +3007,6 @@
     let current = 0;
     let timer;
 
-    // Crear puntos indicadores
     imgs.forEach((_, i) => {
       const dot = document.createElement('button');
       dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
@@ -3023,18 +3025,15 @@
 
     function next() { goTo(current + 1); }
     function prev() { goTo(current - 1); }
-
     function startAuto() { timer = setInterval(next, interval); }
     function stopAuto()  { clearInterval(timer); }
 
     btnNext.addEventListener('click', () => { stopAuto(); next(); startAuto(); });
     btnPrev.addEventListener('click', () => { stopAuto(); prev(); startAuto(); });
 
-    // Pausar al hacer hover
     carousel.addEventListener('mouseenter', stopAuto);
     carousel.addEventListener('mouseleave', startAuto);
 
-    // Swipe táctil
     let touchStartX = 0;
     carousel.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
     carousel.addEventListener('touchend', e => {
