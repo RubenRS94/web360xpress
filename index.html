@@ -116,6 +116,32 @@
     box-shadow: 0 8px 36px rgba(37,211,102,0.55);
   }
 
+  /* CTA del header: estilo nav con borde gris sutil */
+  .btn-header-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'Sora', sans-serif;
+    font-weight: 500;
+    font-size: 0.88rem;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    box-shadow: none;
+  }
+  .btn-header-nav:hover {
+    color: var(--white);
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.18);
+    transform: none;
+    box-shadow: none;
+  }
+
   /* ======= HEADER ======= */
   header {
     position: fixed;
@@ -673,34 +699,39 @@
     display: flex;
     justify-content: center;
     gap: 0;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
 
   .trust-item {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 14px 36px;
+    gap: 10px;
+    padding: 14px 24px;
     border-right: 1px solid var(--border-subtle);
+    flex: 1;
+    min-width: 0;
   }
 
   .trust-item:last-child { border-right: none; }
 
   .trust-icon {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
+    flex-shrink: 0;
   }
 
   .trust-text strong {
     display: block;
     font-family: 'Sora', sans-serif;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     font-weight: 700;
     color: var(--white);
+    white-space: nowrap;
   }
 
   .trust-text span {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     color: var(--text-muted);
+    white-space: nowrap;
   }
 
   /* ======= SECTION GENERIC ======= */
@@ -767,15 +798,15 @@
 
   .sectors-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
   }
 
   .sector-card {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    border-radius: var(--radius);
-    padding: 28px 20px;
+    border-radius: var(--radius-sm);
+    padding: 16px 10px;
     text-align: center;
     transition: all 0.3s ease;
     cursor: default;
@@ -798,23 +829,24 @@
 
   .sector-card:hover {
     border-color: var(--border);
-    transform: translateY(-4px);
-    box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(26,127,255,0.15);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.4), 0 0 0 1px rgba(26,127,255,0.15);
   }
 
   .sector-card:hover::before { transform: scaleX(1); }
 
   .sector-emoji {
-    font-size: 2.4rem;
-    margin-bottom: 12px;
+    font-size: 1.7rem;
+    margin-bottom: 7px;
     display: block;
   }
 
   .sector-card h4 {
-    font-size: 0.88rem;
+    font-size: 0.75rem;
     font-weight: 600;
     color: var(--silver-light);
     font-family: 'Sora', sans-serif;
+    line-height: 1.3;
   }
 
   /* ======= PROPUESTA DE VALOR ======= */
@@ -999,24 +1031,111 @@
     box-shadow: 0 16px 48px rgba(0,0,0,0.5);
   }
 
-  .project-preview {
-    height: 200px;
+  /* ======= CARRUSEL DE PROYECTOS ======= */
+  .project-carousel {
     position: relative;
+    height: 210px;
     overflow: hidden;
+    background: var(--bg-card2);
   }
 
-  .project-screen {
+  .carousel-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .carousel-track img {
+    flex-shrink: 0;
     width: 100%;
     height: 100%;
-    position: absolute;
-    inset: 0;
+    object-fit: cover;
+    object-position: top;
+    display: block;
   }
 
-  .project-overlay {
+  /* Placeholder visual cuando la URL no está puesta aún */
+  .carousel-track img[src="URL_CAROUSEL_1"],
+  .carousel-track img[src="URL_CAROUSEL_2"],
+  .carousel-track img[src="URL_CAROUSEL_3"],
+  .carousel-track img[src="URL_CAROUSEL_4"],
+  .carousel-track img[src="URL_CAROUSEL_5"],
+  .carousel-track img[src="URL_CAROUSEL_6"],
+  .carousel-track img[src="URL_CAROUSEL_7"],
+  .carousel-track img[src="URL_CAROUSEL_8"],
+  .carousel-track img[src="URL_CAROUSEL_9"],
+  .carousel-track img[src="URL_CAROUSEL_10"] {
+    background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-card2) 100%);
+    border: 2px dashed rgba(26,127,255,0.2);
+  }
+
+  /* Flechas de navegación */
+  .carousel-prev,
+  .carousel-next {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, var(--bg-card) 0%, transparent 60%);
-    z-index: 2;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(5,8,16,0.65);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--silver-light);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s, background 0.2s;
+    padding: 0;
+  }
+
+  .project-carousel:hover .carousel-prev,
+  .project-carousel:hover .carousel-next {
+    opacity: 1;
+  }
+
+  .carousel-prev { left: 8px; }
+  .carousel-next { right: 8px; }
+
+  .carousel-prev:hover,
+  .carousel-next:hover {
+    background: rgba(26,127,255,0.7);
+    border-color: rgba(26,127,255,0.5);
+  }
+
+  /* Puntos indicadores */
+  .carousel-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 5px;
+    z-index: 10;
+  }
+
+  .carousel-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .carousel-dot.active {
+    background: var(--blue-electric);
+    width: 18px;
+    border-radius: 3px;
+    box-shadow: 0 0 6px rgba(26,127,255,0.6);
   }
 
   .project-info {
@@ -2001,26 +2120,26 @@
 
   /* ======= RESPONSIVE ======= */
   @media (max-width: 1024px) {
-    .sectors-grid { grid-template-columns: repeat(3, 1fr); }
+    .sectors-grid { grid-template-columns: repeat(4, 1fr); }
     .value-grid { grid-template-columns: repeat(2, 1fr); }
     .projects-grid { grid-template-columns: repeat(2, 1fr); }
     .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
   }
 
   @media (max-width: 768px) {
-    nav, .header-inner > .btn-primary { display: none; }
+    nav, .header-inner > .btn-header-nav { display: none; }
     .hamburger { display: flex; }
     
     .hero-content { grid-template-columns: 1fr; gap: 48px; }
     .hero-visual { order: -1; }
     .hero-floating-stat.stat-2 { display: none; }
     
-    .trust-items { gap: 0; }
+    .trust-items { flex-wrap: wrap; }
     .trust-item {
       flex: 0 0 50%;
       border-right: none;
       border-bottom: 1px solid var(--border-subtle);
-      justify-content: center;
+      justify-content: flex-start;
     }
     .trust-item:nth-child(odd) { border-right: 1px solid var(--border-subtle); }
     .trust-item:nth-last-child(-n+2) { border-bottom: none; }
@@ -2066,8 +2185,9 @@
         <a href="#faq">FAQ</a>
         <a href="#contacto">Contacto</a>
       </nav>
-      <a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20información%20sobre%20una%20web%20profesional" class="btn-primary btn-whatsapp" target="_blank" rel="noopener">
-        <span>💬</span> WhatsApp
+      <a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20información%20sobre%20una%20web%20profesional" class="btn-header-nav" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="#25D366"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.113.549 4.1 1.508 5.83L.057 23.428a.5.5 0 0 0 .515.572l5.797-1.416A11.938 11.938 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.806 9.806 0 0 1-5.006-1.367l-.358-.214-3.724.909.947-3.61-.233-.37A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z" fill="#25D366"/></svg>
+        WhatsApp
       </a>
       <button class="hamburger" onclick="toggleMenu()" aria-label="Menú">
         <span></span><span></span><span></span>
@@ -2083,7 +2203,8 @@
   <a href="#faq" onclick="toggleMenu()">FAQ</a>
   <a href="#contacto" onclick="toggleMenu()">Contacto</a>
   <a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20información%20sobre%20una%20web%20profesional" class="btn-primary btn-whatsapp" target="_blank" rel="noopener" onclick="toggleMenu()">
-    💬 Contactar por WhatsApp
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="white"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.113.549 4.1 1.508 5.83L.057 23.428a.5.5 0 0 0 .515.572l5.797-1.416A11.938 11.938 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.806 9.806 0 0 1-5.006-1.367l-.358-.214-3.724.909.947-3.61-.233-.37A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z" fill="white"/></svg>
+    Contactar por WhatsApp
   </a>
 </div>
 
@@ -2113,7 +2234,8 @@
         </div>
         <div class="hero-ctas">
           <a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20información%20sobre%20mi%20web" class="btn-primary btn-whatsapp" target="_blank" rel="noopener">
-            💬 Contactar por WhatsApp
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="white"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.113.549 4.1 1.508 5.83L.057 23.428a.5.5 0 0 0 .515.572l5.797-1.416A11.938 11.938 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.806 9.806 0 0 1-5.006-1.367l-.358-.214-3.724.909.947-3.61-.233-.37A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z" fill="white"/></svg>
+            Contactar por WhatsApp
           </a>
           <a href="#proyectos" class="btn-outline">
             Ver proyectos →
@@ -2225,31 +2347,6 @@
   </div>
 </div>
 
-<!-- SECTORES -->
-<section id="sectores" class="fade-in">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-label">Tu sector</div>
-      <h2 class="section-title">¿Tu negocio necesita una <span class="accent">web profesional</span>?</h2>
-      <p class="section-subtitle">Diseñamos webs para todo tipo de negocios de servicios. Si aquí está tu sector, ya sabemos lo que necesitas.</p>
-    </div>
-    <div class="sectors-grid">
-      <div class="sector-card"><span class="sector-emoji">🦷</span><h4>Clínica Dental</h4></div>
-      <div class="sector-card"><span class="sector-emoji">💆</span><h4>Centro de Estética</h4></div>
-      <div class="sector-card"><span class="sector-emoji">✂️</span><h4>Peluquería</h4></div>
-      <div class="sector-card"><span class="sector-emoji">🏋️</span><h4>Gimnasio</h4></div>
-      <div class="sector-card"><span class="sector-emoji">⚖️</span><h4>Abogados</h4></div>
-      <div class="sector-card"><span class="sector-emoji">🏠</span><h4>Inmobiliaria</h4></div>
-      <div class="sector-card"><span class="sector-emoji">🍽️</span><h4>Restaurante</h4></div>
-      <div class="sector-card"><span class="sector-emoji">🧠</span><h4>Psicólogos</h4></div>
-      <div class="sector-card"><span class="sector-emoji">🦮</span><h4>Veterinaria</h4></div>
-      <div class="sector-card"><span class="sector-emoji">🔧</span><h4>Taller Mecánico</h4></div>
-      <div class="sector-card"><span class="sector-emoji">🎓</span><h4>Academia</h4></div>
-      <div class="sector-card"><span class="sector-emoji">🫀</span><h4>Fisioterapia</h4></div>
-    </div>
-  </div>
-</section>
-
 <!-- PROPUESTA DE VALOR -->
 <section id="propuesta" style="background:var(--bg-dark);" class="fade-in">
   <div class="container">
@@ -2343,33 +2440,28 @@
       <p class="section-subtitle">Cada web es única y está diseñada para el sector y el negocio en concreto. Mira algunos ejemplos.</p>
     </div>
     <div class="projects-grid">
-      <!-- Clínica dental -->
+
+      <!-- ============================================================
+           PROYECTO 1 — Clínica Dental
+           Pega aquí las URLs de las imágenes del carrusel (máx. 10)
+           ============================================================ -->
       <div class="project-card">
-        <div class="project-preview">
-          <div class="project-screen ps-clinic">
-            <div class="ps-topbar">
-              <div class="ps-logo-sim">ClinicaDental Pro</div>
-              <div style="display:flex;gap:6px;">
-                <span style="display:block;width:22px;height:5px;background:rgba(255,255,255,0.3);border-radius:3px;"></span>
-                <span style="display:block;width:22px;height:5px;background:rgba(255,255,255,0.3);border-radius:3px;"></span>
-                <span style="display:block;width:22px;height:5px;background:rgba(255,255,255,0.3);border-radius:3px;"></span>
-              </div>
-            </div>
-            <div class="ps-hero-sim">
-              <div class="ps-hero-text">
-                <div class="ps-h1"></div>
-                <div class="ps-h2"></div>
-                <div class="ps-btn-sim"></div>
-              </div>
-              <div class="ps-img-sim" style="display:flex;align-items:center;justify-content:center;font-size:2rem;">🦷</div>
-            </div>
-            <div class="ps-cards-row">
-              <div class="ps-mini-card"><div class="mc-icon"></div><div class="mc-line"></div></div>
-              <div class="ps-mini-card"><div class="mc-icon"></div><div class="mc-line"></div></div>
-              <div class="ps-mini-card"><div class="mc-icon"></div><div class="mc-line"></div></div>
-            </div>
+        <div class="project-carousel" data-interval="3500">
+          <div class="carousel-track">
+            <img src="URL_CAROUSEL_1" alt="Clínica Dental Pro – imagen 1">
+            <img src="URL_CAROUSEL_2" alt="Clínica Dental Pro – imagen 2">
+            <img src="URL_CAROUSEL_3" alt="Clínica Dental Pro – imagen 3">
+            <img src="URL_CAROUSEL_4" alt="Clínica Dental Pro – imagen 4">
+            <img src="URL_CAROUSEL_5" alt="Clínica Dental Pro – imagen 5">
+            <img src="URL_CAROUSEL_6" alt="Clínica Dental Pro – imagen 6">
+            <img src="URL_CAROUSEL_7" alt="Clínica Dental Pro – imagen 7">
+            <img src="URL_CAROUSEL_8" alt="Clínica Dental Pro – imagen 8">
+            <img src="URL_CAROUSEL_9" alt="Clínica Dental Pro – imagen 9">
+            <img src="URL_CAROUSEL_10" alt="Clínica Dental Pro – imagen 10">
           </div>
-          <div class="project-overlay"></div>
+          <div class="carousel-dots"></div>
+          <button class="carousel-prev" aria-label="Anterior">&#8249;</button>
+          <button class="carousel-next" aria-label="Siguiente">&#8250;</button>
         </div>
         <div class="project-info">
           <div class="project-tag">Clínica Dental</div>
@@ -2379,31 +2471,26 @@
         </div>
       </div>
 
-      <!-- Gimnasio -->
+      <!-- ============================================================
+           PROYECTO 2 — Gimnasio
+           ============================================================ -->
       <div class="project-card">
-        <div class="project-preview">
-          <div class="project-screen ps-gym">
-            <div class="ps-topbar">
-              <div class="ps-logo-sim">IRON GYM</div>
-              <div style="display:flex;gap:6px;">
-                <span style="display:block;width:22px;height:5px;background:rgba(255,255,255,0.15);border-radius:3px;"></span>
-                <span style="display:block;width:22px;height:5px;background:rgba(255,255,255,0.15);border-radius:3px;"></span>
-              </div>
-            </div>
-            <div class="ps-hero-sim">
-              <div class="ps-hero-text" style="position:relative;z-index:1;">
-                <div class="ps-h1"></div>
-                <div class="ps-h2"></div>
-                <div class="ps-btn-sim"></div>
-              </div>
-              <div class="ps-img-sim" style="display:flex;align-items:center;justify-content:center;font-size:2rem;">🏋️</div>
-            </div>
-            <div style="padding:10px 14px;background:#111;display:flex;gap:8px;border-top:1px solid #ff4000;">
-              <div style="flex:1;height:36px;background:#1a1a1a;border-radius:6px;border:1px solid #333;display:flex;align-items:center;justify-content:center;"><span style="width:60%;height:4px;background:rgba(255,64,0,0.4);border-radius:2px;display:block;"></span></div>
-              <div style="flex:1;height:36px;background:#1a1a1a;border-radius:6px;border:1px solid #333;display:flex;align-items:center;justify-content:center;"><span style="width:60%;height:4px;background:rgba(255,64,0,0.4);border-radius:2px;display:block;"></span></div>
-            </div>
+        <div class="project-carousel" data-interval="3500">
+          <div class="carousel-track">
+            <img src="URL_CAROUSEL_1" alt="Iron Gym – imagen 1">
+            <img src="URL_CAROUSEL_2" alt="Iron Gym – imagen 2">
+            <img src="URL_CAROUSEL_3" alt="Iron Gym – imagen 3">
+            <img src="URL_CAROUSEL_4" alt="Iron Gym – imagen 4">
+            <img src="URL_CAROUSEL_5" alt="Iron Gym – imagen 5">
+            <img src="URL_CAROUSEL_6" alt="Iron Gym – imagen 6">
+            <img src="URL_CAROUSEL_7" alt="Iron Gym – imagen 7">
+            <img src="URL_CAROUSEL_8" alt="Iron Gym – imagen 8">
+            <img src="URL_CAROUSEL_9" alt="Iron Gym – imagen 9">
+            <img src="URL_CAROUSEL_10" alt="Iron Gym – imagen 10">
           </div>
-          <div class="project-overlay"></div>
+          <div class="carousel-dots"></div>
+          <button class="carousel-prev" aria-label="Anterior">&#8249;</button>
+          <button class="carousel-next" aria-label="Siguiente">&#8250;</button>
         </div>
         <div class="project-info">
           <div class="project-tag">Gimnasio</div>
@@ -2413,32 +2500,26 @@
         </div>
       </div>
 
-      <!-- Abogados -->
+      <!-- ============================================================
+           PROYECTO 3 — Abogados
+           ============================================================ -->
       <div class="project-card">
-        <div class="project-preview">
-          <div class="project-screen ps-law">
-            <div class="ps-topbar">
-              <div class="ps-logo-sim">MÉNDEZ & ASOCIADOS</div>
-              <div style="display:flex;gap:6px;">
-                <span style="display:block;width:22px;height:5px;background:rgba(255,255,255,0.2);border-radius:3px;"></span>
-                <span style="display:block;width:22px;height:5px;background:rgba(255,255,255,0.2);border-radius:3px;"></span>
-              </div>
-            </div>
-            <div class="ps-hero-sim">
-              <div class="ps-hero-text">
-                <div class="ps-h1"></div>
-                <div class="ps-h2"></div>
-                <div class="ps-btn-sim"></div>
-              </div>
-              <div class="ps-img-sim" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;">⚖️</div>
-            </div>
-            <div class="ps-cards-row">
-              <div class="ps-mini-card" style="border-color:#ddd;"><div class="mc-icon" style="background:#c9a84c;"></div><div class="mc-line" style="background:#ddd;"></div></div>
-              <div class="ps-mini-card" style="border-color:#ddd;"><div class="mc-icon" style="background:#c9a84c;"></div><div class="mc-line" style="background:#ddd;"></div></div>
-              <div class="ps-mini-card" style="border-color:#ddd;"><div class="mc-icon" style="background:#c9a84c;"></div><div class="mc-line" style="background:#ddd;"></div></div>
-            </div>
+        <div class="project-carousel" data-interval="3500">
+          <div class="carousel-track">
+            <img src="URL_CAROUSEL_1" alt="Méndez & Asociados – imagen 1">
+            <img src="URL_CAROUSEL_2" alt="Méndez & Asociados – imagen 2">
+            <img src="URL_CAROUSEL_3" alt="Méndez & Asociados – imagen 3">
+            <img src="URL_CAROUSEL_4" alt="Méndez & Asociados – imagen 4">
+            <img src="URL_CAROUSEL_5" alt="Méndez & Asociados – imagen 5">
+            <img src="URL_CAROUSEL_6" alt="Méndez & Asociados – imagen 6">
+            <img src="URL_CAROUSEL_7" alt="Méndez & Asociados – imagen 7">
+            <img src="URL_CAROUSEL_8" alt="Méndez & Asociados – imagen 8">
+            <img src="URL_CAROUSEL_9" alt="Méndez & Asociados – imagen 9">
+            <img src="URL_CAROUSEL_10" alt="Méndez & Asociados – imagen 10">
           </div>
-          <div class="project-overlay"></div>
+          <div class="carousel-dots"></div>
+          <button class="carousel-prev" aria-label="Anterior">&#8249;</button>
+          <button class="carousel-next" aria-label="Siguiente">&#8250;</button>
         </div>
         <div class="project-info">
           <div class="project-tag">Abogados</div>
@@ -2448,32 +2529,26 @@
         </div>
       </div>
 
-      <!-- Restaurante -->
+      <!-- ============================================================
+           PROYECTO 4 — Restaurante
+           ============================================================ -->
       <div class="project-card">
-        <div class="project-preview">
-          <div class="project-screen ps-rest">
-            <div class="ps-topbar">
-              <div class="ps-logo-sim">EL FOGÓN RURAL</div>
-              <div style="display:flex;gap:6px;">
-                <span style="display:block;width:22px;height:5px;background:rgba(255,255,255,0.15);border-radius:3px;"></span>
-                <span style="display:block;width:22px;height:5px;background:rgba(255,255,255,0.15);border-radius:3px;"></span>
-              </div>
-            </div>
-            <div class="ps-hero-sim">
-              <div class="ps-hero-text">
-                <div class="ps-h1"></div>
-                <div class="ps-h2"></div>
-                <div class="ps-btn-sim"></div>
-              </div>
-              <div class="ps-img-sim" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;">🍽️</div>
-            </div>
-            <div style="background:#1a0f04;padding:10px 14px;display:flex;gap:6px;border-top:1px solid rgba(212,135,78,0.2);">
-              <div style="flex:1;height:40px;background:#2a1a08;border-radius:6px;border:1px solid rgba(212,135,78,0.2);display:flex;align-items:center;justify-content:center;font-size:1.2rem;">🥩</div>
-              <div style="flex:1;height:40px;background:#2a1a08;border-radius:6px;border:1px solid rgba(212,135,78,0.2);display:flex;align-items:center;justify-content:center;font-size:1.2rem;">🍷</div>
-              <div style="flex:1;height:40px;background:#2a1a08;border-radius:6px;border:1px solid rgba(212,135,78,0.2);display:flex;align-items:center;justify-content:center;font-size:1.2rem;">🫒</div>
-            </div>
+        <div class="project-carousel" data-interval="3500">
+          <div class="carousel-track">
+            <img src="URL_CAROUSEL_1" alt="El Fogón Rural – imagen 1">
+            <img src="URL_CAROUSEL_2" alt="El Fogón Rural – imagen 2">
+            <img src="URL_CAROUSEL_3" alt="El Fogón Rural – imagen 3">
+            <img src="URL_CAROUSEL_4" alt="El Fogón Rural – imagen 4">
+            <img src="URL_CAROUSEL_5" alt="El Fogón Rural – imagen 5">
+            <img src="URL_CAROUSEL_6" alt="El Fogón Rural – imagen 6">
+            <img src="URL_CAROUSEL_7" alt="El Fogón Rural – imagen 7">
+            <img src="URL_CAROUSEL_8" alt="El Fogón Rural – imagen 8">
+            <img src="URL_CAROUSEL_9" alt="El Fogón Rural – imagen 9">
+            <img src="URL_CAROUSEL_10" alt="El Fogón Rural – imagen 10">
           </div>
-          <div class="project-overlay"></div>
+          <div class="carousel-dots"></div>
+          <button class="carousel-prev" aria-label="Anterior">&#8249;</button>
+          <button class="carousel-next" aria-label="Siguiente">&#8250;</button>
         </div>
         <div class="project-info">
           <div class="project-tag">Restaurante</div>
@@ -2483,31 +2558,26 @@
         </div>
       </div>
 
-      <!-- Inmobiliaria -->
+      <!-- ============================================================
+           PROYECTO 5 — Inmobiliaria
+           ============================================================ -->
       <div class="project-card">
-        <div class="project-preview">
-          <div class="project-screen ps-real">
-            <div class="ps-topbar">
-              <div class="ps-logo-sim">INMORIA REAL ESTATE</div>
-              <div style="display:flex;gap:6px;">
-                <span style="display:block;width:22px;height:5px;background:rgba(255,255,255,0.3);border-radius:3px;"></span>
-                <span style="display:block;width:22px;height:5px;background:rgba(255,255,255,0.3);border-radius:3px;"></span>
-              </div>
-            </div>
-            <div class="ps-hero-sim">
-              <div class="ps-hero-text">
-                <div class="ps-h1"></div>
-                <div class="ps-h2"></div>
-                <div class="ps-btn-sim"></div>
-              </div>
-              <div class="ps-img-sim" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;">🏠</div>
-            </div>
-            <div style="background:#f5f5f5;padding:10px 14px;display:flex;gap:6px;">
-              <div style="flex:1;height:44px;background:white;border-radius:6px;border:1px solid #ddd;display:flex;flex-direction:column;gap:4px;padding:6px;"><span style="display:block;height:4px;background:#0f3460;border-radius:2px;width:80%;"></span><span style="display:block;height:3px;background:#ddd;border-radius:2px;width:60%;"></span></div>
-              <div style="flex:1;height:44px;background:white;border-radius:6px;border:1px solid #ddd;display:flex;flex-direction:column;gap:4px;padding:6px;"><span style="display:block;height:4px;background:#0f3460;border-radius:2px;width:80%;"></span><span style="display:block;height:3px;background:#ddd;border-radius:2px;width:60%;"></span></div>
-            </div>
+        <div class="project-carousel" data-interval="3500">
+          <div class="carousel-track">
+            <img src="URL_CAROUSEL_1" alt="Inmoria Real Estate – imagen 1">
+            <img src="URL_CAROUSEL_2" alt="Inmoria Real Estate – imagen 2">
+            <img src="URL_CAROUSEL_3" alt="Inmoria Real Estate – imagen 3">
+            <img src="URL_CAROUSEL_4" alt="Inmoria Real Estate – imagen 4">
+            <img src="URL_CAROUSEL_5" alt="Inmoria Real Estate – imagen 5">
+            <img src="URL_CAROUSEL_6" alt="Inmoria Real Estate – imagen 6">
+            <img src="URL_CAROUSEL_7" alt="Inmoria Real Estate – imagen 7">
+            <img src="URL_CAROUSEL_8" alt="Inmoria Real Estate – imagen 8">
+            <img src="URL_CAROUSEL_9" alt="Inmoria Real Estate – imagen 9">
+            <img src="URL_CAROUSEL_10" alt="Inmoria Real Estate – imagen 10">
           </div>
-          <div class="project-overlay"></div>
+          <div class="carousel-dots"></div>
+          <button class="carousel-prev" aria-label="Anterior">&#8249;</button>
+          <button class="carousel-next" aria-label="Siguiente">&#8250;</button>
         </div>
         <div class="project-info">
           <div class="project-tag">Inmobiliaria</div>
@@ -2517,32 +2587,26 @@
         </div>
       </div>
 
-      <!-- Estética -->
+      <!-- ============================================================
+           PROYECTO 6 — Estética
+           ============================================================ -->
       <div class="project-card">
-        <div class="project-preview">
-          <div class="project-screen ps-beauty">
-            <div class="ps-topbar">
-              <div class="ps-logo-sim">AURA BEAUTY SPA</div>
-              <div style="display:flex;gap:6px;">
-                <span style="display:block;width:22px;height:5px;background:rgba(255,255,255,0.15);border-radius:3px;"></span>
-                <span style="display:block;width:22px;height:5px;background:rgba(255,255,255,0.15);border-radius:3px;"></span>
-              </div>
-            </div>
-            <div class="ps-hero-sim">
-              <div class="ps-hero-text">
-                <div class="ps-h1"></div>
-                <div class="ps-h2"></div>
-                <div class="ps-btn-sim"></div>
-              </div>
-              <div class="ps-img-sim" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;">💆</div>
-            </div>
-            <div style="background:#220d1a;padding:10px 14px;display:flex;gap:6px;border-top:1px solid rgba(232,121,160,0.15);">
-              <div style="flex:1;height:36px;background:#2a0f20;border-radius:8px;border:1px solid rgba(232,121,160,0.2);display:flex;align-items:center;justify-content:center;"><span style="width:50%;height:4px;background:rgba(232,121,160,0.4);border-radius:2px;display:block;"></span></div>
-              <div style="flex:1;height:36px;background:#2a0f20;border-radius:8px;border:1px solid rgba(232,121,160,0.2);display:flex;align-items:center;justify-content:center;"><span style="width:50%;height:4px;background:rgba(232,121,160,0.4);border-radius:2px;display:block;"></span></div>
-              <div style="flex:1;height:36px;background:#2a0f20;border-radius:8px;border:1px solid rgba(232,121,160,0.2);display:flex;align-items:center;justify-content:center;"><span style="width:50%;height:4px;background:rgba(232,121,160,0.4);border-radius:2px;display:block;"></span></div>
-            </div>
+        <div class="project-carousel" data-interval="3500">
+          <div class="carousel-track">
+            <img src="URL_CAROUSEL_1" alt="Aura Beauty Spa – imagen 1">
+            <img src="URL_CAROUSEL_2" alt="Aura Beauty Spa – imagen 2">
+            <img src="URL_CAROUSEL_3" alt="Aura Beauty Spa – imagen 3">
+            <img src="URL_CAROUSEL_4" alt="Aura Beauty Spa – imagen 4">
+            <img src="URL_CAROUSEL_5" alt="Aura Beauty Spa – imagen 5">
+            <img src="URL_CAROUSEL_6" alt="Aura Beauty Spa – imagen 6">
+            <img src="URL_CAROUSEL_7" alt="Aura Beauty Spa – imagen 7">
+            <img src="URL_CAROUSEL_8" alt="Aura Beauty Spa – imagen 8">
+            <img src="URL_CAROUSEL_9" alt="Aura Beauty Spa – imagen 9">
+            <img src="URL_CAROUSEL_10" alt="Aura Beauty Spa – imagen 10">
           </div>
-          <div class="project-overlay"></div>
+          <div class="carousel-dots"></div>
+          <button class="carousel-prev" aria-label="Anterior">&#8249;</button>
+          <button class="carousel-next" aria-label="Siguiente">&#8250;</button>
         </div>
         <div class="project-info">
           <div class="project-tag">Estética</div>
@@ -2551,6 +2615,7 @@
           <a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20algo%20similar%20para%20mi%20negocio" class="btn-primary" target="_blank" rel="noopener">👉 Quiero algo así</a>
         </div>
       </div>
+
     </div>
   </div>
 </section>
@@ -2565,7 +2630,8 @@
       Los negocios que tienen una web profesional generan más confianza, reciben más consultas y cierran más ventas. Es así de simple.
     </p>
     <a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20una%20web%20profesional%20para%20mi%20negocio" class="btn-primary btn-whatsapp" target="_blank" rel="noopener" style="font-size:1.05rem;padding:16px 36px;">
-      💬 Quiero una web que funcione
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="white"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.113.549 4.1 1.508 5.83L.057 23.428a.5.5 0 0 0 .515.572l5.797-1.416A11.938 11.938 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.806 9.806 0 0 1-5.006-1.367l-.358-.214-3.724.909.947-3.61-.233-.37A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z" fill="white"/></svg>
+      Quiero una web que funcione
     </a>
   </div>
 </section>
@@ -2655,6 +2721,31 @@
   </div>
 </section>
 
+<!-- SECTORES -->
+<section id="sectores" class="fade-in">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Tu sector</div>
+      <h2 class="section-title">¿Tu negocio necesita una <span class="accent">web profesional</span>?</h2>
+      <p class="section-subtitle">Diseñamos webs para todo tipo de negocios de servicios. Si aquí está tu sector, ya sabemos lo que necesitas.</p>
+    </div>
+    <div class="sectors-grid">
+      <div class="sector-card"><span class="sector-emoji">🦷</span><h4>Clínica Dental</h4></div>
+      <div class="sector-card"><span class="sector-emoji">💆</span><h4>Centro de Estética</h4></div>
+      <div class="sector-card"><span class="sector-emoji">✂️</span><h4>Peluquería</h4></div>
+      <div class="sector-card"><span class="sector-emoji">🏋️</span><h4>Gimnasio</h4></div>
+      <div class="sector-card"><span class="sector-emoji">⚖️</span><h4>Abogados</h4></div>
+      <div class="sector-card"><span class="sector-emoji">🏠</span><h4>Inmobiliaria</h4></div>
+      <div class="sector-card"><span class="sector-emoji">🍽️</span><h4>Restaurante</h4></div>
+      <div class="sector-card"><span class="sector-emoji">🧠</span><h4>Psicólogos</h4></div>
+      <div class="sector-card"><span class="sector-emoji">🦮</span><h4>Veterinaria</h4></div>
+      <div class="sector-card"><span class="sector-emoji">🔧</span><h4>Taller Mecánico</h4></div>
+      <div class="sector-card"><span class="sector-emoji">🎓</span><h4>Academia</h4></div>
+      <div class="sector-card"><span class="sector-emoji">🫀</span><h4>Fisioterapia</h4></div>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section id="faq" style="background:var(--bg-dark);" class="fade-in">
   <div class="container">
@@ -2738,7 +2829,7 @@
 <section id="contacto">
   <div class="container" style="position:relative;z-index:1;">
     <div class="cta-label">
-      <span>💬</span> Respuesta en menos de 24h
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="#25d366"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.113.549 4.1 1.508 5.83L.057 23.428a.5.5 0 0 0 .515.572l5.797-1.416A11.938 11.938 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.806 9.806 0 0 1-5.006-1.367l-.358-.214-3.724.909.947-3.61-.233-.37A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z" fill="#25d366"/></svg> Respuesta en menos de 24h
     </div>
     <h2 class="cta-main-title">
       Si quieres una web profesional que haga que tu negocio sea <span class="accent">serio y moderno</span>, escríbenos
@@ -2748,7 +2839,8 @@
     </p>
     <div class="cta-actions">
       <a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20una%20web%20profesional%20para%20mi%20negocio" class="btn-primary btn-whatsapp" target="_blank" rel="noopener">
-        💬 Contactar por WhatsApp
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="white"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.113.549 4.1 1.508 5.83L.057 23.428a.5.5 0 0 0 .515.572l5.797-1.416A11.938 11.938 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.806 9.806 0 0 1-5.006-1.367l-.358-.214-3.724.909.947-3.61-.233-.37A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z" fill="white"/></svg>
+        Contactar por WhatsApp
       </a>
       <a href="mailto:hola@web360xpress.es" class="btn-outline">
         ✉ Enviar email
@@ -2767,20 +2859,40 @@
         </div>
         <p>Diseño web profesional para negocios de servicios. Webs que generan confianza y captan clientes.</p>
         <div class="social-links">
-          <a href="#" class="social-link" aria-label="Instagram">📷</a>
-          <a href="#" class="social-link" aria-label="Facebook">📘</a>
-          <a href="#" class="social-link" aria-label="LinkedIn">💼</a>
-          <a href="#" class="social-link" aria-label="WhatsApp">💬</a>
+          <!-- Instagram -->
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><radialGradient id="ig-grad" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs>
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="url(#ig-grad)"/>
+              <circle cx="12" cy="12" r="4.5" stroke="white" stroke-width="1.8" fill="none"/>
+              <circle cx="17.5" cy="6.5" r="1.2" fill="white"/>
+            </svg>
+          </a>
+          <!-- Facebook -->
+          <a href="#" class="social-link" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="24" height="24" rx="5" fill="#1877F2"/>
+              <path d="M16 8h-2a1 1 0 0 0-1 1v2h3l-.5 3H13v7h-3v-7H8v-3h2V9a4 4 0 0 1 4-4h2v3z" fill="white"/>
+            </svg>
+          </a>
+          <!-- WhatsApp -->
+          <a href="https://wa.me/34600000000" class="social-link" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="24" height="24" rx="5" fill="#25D366"/>
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="white"/>
+              <path d="M12 4C7.582 4 4 7.582 4 12c0 1.49.387 2.89 1.064 4.104L4.057 19.45a.4.4 0 0 0 .492.492l3.354-.996A7.953 7.953 0 0 0 12 20c4.418 0 8-3.582 8-8s-3.582-8-8-8zm0 14.545a6.522 6.522 0 0 1-3.328-.91l-.239-.143-2.484.736.763-2.413-.156-.247A6.527 6.527 0 0 1 5.455 12C5.455 8.385 8.385 5.455 12 5.455S18.545 8.385 18.545 12 15.615 18.545 12 18.545z" fill="white"/>
+            </svg>
+          </a>
         </div>
       </div>
       <div class="footer-col">
         <h5>Navegación</h5>
         <ul>
           <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#sectores">Sectores</a></li>
-          <li><a href="#tipos">Servicios</a></li>
+          <li><a href="#propuesta">Servicios</a></li>
           <li><a href="#proyectos">Proyectos</a></li>
           <li><a href="#proceso">Proceso</a></li>
+          <li><a href="#reseñas">Reseñas</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
@@ -2789,8 +2901,8 @@
         <ul>
           <li><a href="#tipos">Web Esencial</a></li>
           <li><a href="#tipos">Web Premium</a></li>
-          <li><a href="#contacto">Presupuesto</a></li>
-          <li><a href="#contacto">Consulta gratis</a></li>
+          <li><a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20solicitar%20un%20presupuesto" target="_blank" rel="noopener">Presupuesto</a></li>
+          <li><a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20una%20consulta%20gratuita" target="_blank" rel="noopener">Consulta gratis</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -2819,22 +2931,22 @@
 <!-- WHATSAPP STICKY -->
 <a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20información%20sobre%20una%20web" class="wa-sticky" target="_blank" rel="noopener" aria-label="WhatsApp">
   <span class="wa-tooltip">¡Escríbenos ahora!</span>
-  💬
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="white"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.113.549 4.1 1.508 5.83L.057 23.428a.5.5 0 0 0 .515.572l5.797-1.416A11.938 11.938 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.806 9.806 0 0 1-5.006-1.367l-.358-.214-3.724.909.947-3.61-.233-.37A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z" fill="white"/></svg>
 </a>
 
 <script>
-  // Header scroll
+  // ── Header scroll ──────────────────────────────────────────
   const header = document.getElementById('main-header');
   window.addEventListener('scroll', () => {
     header.classList.toggle('scrolled', window.scrollY > 50);
   });
 
-  // Mobile menu
+  // ── Mobile menu ────────────────────────────────────────────
   function toggleMenu() {
     document.getElementById('mobileMenu').classList.toggle('open');
   }
 
-  // FAQ
+  // ── FAQ accordion ──────────────────────────────────────────
   function toggleFaq(btn) {
     const item = btn.parentElement;
     const wasOpen = item.classList.contains('open');
@@ -2842,7 +2954,7 @@
     if (!wasOpen) item.classList.add('open');
   }
 
-  // Fade in on scroll
+  // ── Fade-in on scroll ──────────────────────────────────────
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
@@ -2851,8 +2963,87 @@
       }
     });
   }, { threshold: 0.1 });
-
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── Carruseles de proyectos ────────────────────────────────
+  document.querySelectorAll('.project-carousel').forEach(carousel => {
+    const track      = carousel.querySelector('.carousel-track');
+    const dotsWrap   = carousel.querySelector('.carousel-dots');
+    const btnPrev    = carousel.querySelector('.carousel-prev');
+    const btnNext    = carousel.querySelector('.carousel-next');
+    const interval   = parseInt(carousel.dataset.interval) || 3500;
+
+    // Filtrar solo imágenes con URL real (ignorar placeholders)
+    const allImgs = Array.from(track.querySelectorAll('img'));
+    const imgs = allImgs.filter(img => {
+      const src = img.getAttribute('src') || '';
+      return src && !src.startsWith('URL_CAROUSEL');
+    });
+
+    // Ocultar placeholders sobrantes
+    allImgs.forEach(img => {
+      if (!imgs.includes(img)) img.style.display = 'none';
+    });
+
+    // Si no hay imágenes reales, mostrar estado vacío y salir
+    if (imgs.length === 0) {
+      track.innerHTML = '<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:rgba(255,255,255,0.2);font-family:Sora,sans-serif;font-size:0.8rem;letter-spacing:0.05em;text-transform:uppercase;">'
+        + '<svg width="32" height="32" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M3 16l5-5 4 4 3-3 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        + 'Pega las URLs del carrusel</div>';
+      btnPrev.style.display = 'none';
+      btnNext.style.display = 'none';
+      return;
+    }
+
+    // Si solo hay 1 imagen, ocultar controles
+    if (imgs.length === 1) {
+      btnPrev.style.display = 'none';
+      btnNext.style.display = 'none';
+    }
+
+    let current = 0;
+    let timer;
+
+    // Crear puntos indicadores
+    imgs.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Ir a imagen ' + (i + 1));
+      dot.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(dot);
+    });
+
+    function goTo(index) {
+      current = (index + imgs.length) % imgs.length;
+      track.style.transform = 'translateX(-' + (current * 100) + '%)';
+      dotsWrap.querySelectorAll('.carousel-dot').forEach((d, i) =>
+        d.classList.toggle('active', i === current)
+      );
+    }
+
+    function next() { goTo(current + 1); }
+    function prev() { goTo(current - 1); }
+
+    function startAuto() { timer = setInterval(next, interval); }
+    function stopAuto()  { clearInterval(timer); }
+
+    btnNext.addEventListener('click', () => { stopAuto(); next(); startAuto(); });
+    btnPrev.addEventListener('click', () => { stopAuto(); prev(); startAuto(); });
+
+    // Pausar al hacer hover
+    carousel.addEventListener('mouseenter', stopAuto);
+    carousel.addEventListener('mouseleave', startAuto);
+
+    // Swipe táctil
+    let touchStartX = 0;
+    carousel.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    carousel.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) { stopAuto(); diff > 0 ? next() : prev(); startAuto(); }
+    });
+
+    startAuto();
+  });
 </script>
 
 </body>
