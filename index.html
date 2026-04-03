@@ -1729,10 +1729,56 @@
     background: var(--bg-dark);
   }
 
+  /* ======= SLIDER DE RESEÑAS ======= */
+  .reviews-slider-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .reviews-slider-btn {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--silver-light);
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    z-index: 2;
+    padding: 0;
+    line-height: 1;
+  }
+
+  .reviews-slider-btn:hover {
+    background: var(--blue-electric);
+    border-color: var(--blue-electric);
+    box-shadow: 0 0 16px rgba(26,127,255,0.4);
+  }
+
+  .reviews-slider-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .reviews-viewport {
+    overflow: hidden;
+    flex: 1;
+    min-width: 0;
+    margin: 0 16px;
+  }
+
   .reviews-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
     gap: 24px;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
   }
 
   .review-card {
@@ -1740,7 +1786,9 @@
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius);
     padding: 32px 28px;
-    transition: all 0.3s;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    flex-shrink: 0;
+    /* ancho calculado por JS según columnas visibles */
   }
 
   .review-card:hover {
@@ -1774,6 +1822,35 @@
   }
 
   .review-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: white;
+    flex-shrink: 0;
+    overflow: hidden;
+    object-fit: cover;
+  }
+
+  .review-avatar img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Placeholder cuando la URL no está puesta */
+  .review-avatar img[src="URL_FOTO_AUTOR"] {
+    display: none;
+  }
+
+  .review-avatar-initials {
     width: 42px;
     height: 42px;
     border-radius: 50%;
@@ -2142,42 +2219,83 @@
   @media (max-width: 768px) {
     nav, .header-inner > .btn-header-nav { display: none; }
     .hamburger { display: flex; }
-    
-    .hero-content { grid-template-columns: 1fr; gap: 48px; }
-    .hero-visual { order: -1; }
+
+    /* ── HERO móvil ── */
+    .hero-content { grid-template-columns: 1fr; gap: 36px; }
+    /* Texto primero, visual después (invertir el -1 que tenía) */
+    .hero-visual { order: 1; }
+    .hero-text   { order: 0; }
+    /* Centrar todo el contenido del hero */
+    .hero-text { text-align: center; }
+    .hero-badge { margin-left: auto; margin-right: auto; }
+    .hero-subtitle { margin-left: auto; margin-right: auto; }
+    .hero-benefits { justify-content: center; }
+    .hero-ctas { justify-content: center; }
     .hero-floating-stat.stat-2 { display: none; }
-    
+
+    /* ── Trust badges móvil ── */
     .trust-items { flex-wrap: wrap; }
     .trust-item {
       flex: 0 0 50%;
       border-right: none;
       border-bottom: 1px solid var(--border-subtle);
-      justify-content: flex-start;
+      justify-content: center;
+      align-items: center;
+      padding: 16px 12px;
+      text-align: center;
+      box-sizing: border-box;
     }
     .trust-item:nth-child(odd) { border-right: 1px solid var(--border-subtle); }
     .trust-item:nth-last-child(-n+2) { border-bottom: none; }
+    .trust-text { text-align: center; }
+    .trust-text strong {
+      font-size: 0.92rem;
+      white-space: normal;
+    }
+    .trust-text span {
+      font-size: 0.8rem;
+      white-space: normal;
+    }
+
+    /* ── Por qué elegirnos (value cards) ── */
+    .value-grid { grid-template-columns: 1fr; }
+    .value-card { text-align: center; }
+    .value-icon { margin-left: auto; margin-right: auto; }
 
     .sectors-grid { grid-template-columns: repeat(2, 1fr); }
-    .value-grid { grid-template-columns: 1fr; }
     .plans-grid { grid-template-columns: 1fr; }
     .projects-grid { grid-template-columns: 1fr; }
     .process-steps { grid-template-columns: repeat(2, 1fr); }
     .process-steps::before { display: none; }
     .reviews-grid { grid-template-columns: 1fr; }
+
+    /* ── Reviews slider móvil ── */
+    .reviews-slider-btn {
+      width: 36px;
+      height: 36px;
+      font-size: 1.2rem;
+    }
+    .reviews-viewport { margin: 0 10px; }
+    .review-card { text-align: center; }
+    .review-stars { justify-content: center; }
+    .review-author {
+      justify-content: flex-start;
+      text-align: left;
+    }
     .footer-grid { grid-template-columns: 1fr; }
     .footer-bottom { flex-direction: column; text-align: center; }
 
     section { padding: 72px 0; }
-    
+
     .wa-sticky { bottom: 20px; right: 20px; }
   }
 
   @media (max-width: 480px) {
     .sectors-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .hero-ctas { flex-direction: column; }
-    .hero-ctas .btn-primary, .hero-ctas .btn-outline { justify-content: center; }
+    .hero-ctas { flex-direction: column; align-items: center; }
+    .hero-ctas .btn-primary, .hero-ctas .btn-outline { justify-content: center; width: 100%; }
     .cta-actions { flex-direction: column; align-items: center; }
-    .trust-item { flex: 0 0 100%; border-right: none; }
+    .trust-item { flex: 0 0 100%; border-right: none; justify-content: center; text-align: center; }
   }
 </style>
 </head>
@@ -2688,47 +2806,147 @@
       <h2 class="section-title">Lo que dicen nuestros <span class="accent">clientes</span></h2>
       <p class="section-subtitle">Empresas reales que ya tienen una web profesional y notan la diferencia.</p>
     </div>
-    <div class="reviews-grid">
-      <div class="review-card">
-        <div class="review-stars">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-        <p class="review-text">"Desde que tenemos la nueva web, recibimos el doble de consultas por WhatsApp. Los pacientes dicen que les transmite mucha confianza y profesionalidad. Totalmente recomendable."</p>
-        <div class="review-author">
-          <div class="review-avatar" style="background:linear-gradient(135deg,#1a7fff,#0044cc);">M</div>
-          <div>
-            <div class="review-name">Dra. María González</div>
-            <div class="review-role">Clínica Dental Sonrisa Perfecta · Madrid</div>
+    <div class="reviews-slider-wrap">
+
+      <button class="reviews-slider-btn" id="reviews-prev" aria-label="Anterior">&#8249;</button>
+
+      <div class="reviews-viewport">
+        <div class="reviews-grid" id="reviews-track">
+
+          <!-- RESEÑA 1 — sustituye URL_FOTO_AUTOR por la URL de tu foto desde WordPress -->
+          <div class="review-card">
+            <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            <p class="review-text">"Desde que tenemos la nueva web, recibimos el doble de consultas por WhatsApp. Los pacientes dicen que les transmite mucha confianza y profesionalidad. Totalmente recomendable."</p>
+            <div class="review-author">
+              <div class="review-avatar" style="background:linear-gradient(135deg,#1a7fff,#0044cc);">
+                <img src="URL_FOTO_AUTOR" alt="Dra. María González">
+                <span style="position:absolute;">M</span>
+              </div>
+              <div>
+                <div class="review-name">Dra. María González</div>
+                <div class="review-role">Clínica Dental Sonrisa Perfecta · Madrid</div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-      <div class="review-card">
-        <div class="review-stars">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-        <p class="review-text">"El proceso fue muy sencillo. Me explicaron todo sin tecnicismos y en menos de dos semanas tenía la web lista. El diseño es exactamente lo que buscaba para mi estudio."</p>
-        <div class="review-author">
-          <div class="review-avatar" style="background:linear-gradient(135deg,#e879a0,#c044a0);">C</div>
-          <div>
-            <div class="review-name">Carlos Martínez</div>
-            <div class="review-role">Fisioterapia CM · Barcelona</div>
+
+          <!-- RESEÑA 2 -->
+          <div class="review-card">
+            <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            <p class="review-text">"El proceso fue muy sencillo. Me explicaron todo sin tecnicismos y en menos de dos semanas tenía la web lista. El diseño es exactamente lo que buscaba para mi estudio."</p>
+            <div class="review-author">
+              <div class="review-avatar" style="background:linear-gradient(135deg,#e879a0,#c044a0);">
+                <img src="URL_FOTO_AUTOR" alt="Carlos Martínez">
+                <span style="position:absolute;">C</span>
+              </div>
+              <div>
+                <div class="review-name">Carlos Martínez</div>
+                <div class="review-role">Fisioterapia CM · Barcelona</div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-      <div class="review-card">
-        <div class="review-stars">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-        <p class="review-text">"Llevaba años con una web hecha por mí que daba vergüenza. Ahora tengo una web seria que me diferencia de la competencia. Mis clientes lo notan y me lo dicen."</p>
-        <div class="review-author">
-          <div class="review-avatar" style="background:linear-gradient(135deg,#c9a84c,#a0782a);">A</div>
-          <div>
-            <div class="review-name">Ana Ruiz</div>
-            <div class="review-role">Academia de Inglés · Valencia</div>
+
+          <!-- RESEÑA 3 -->
+          <div class="review-card">
+            <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            <p class="review-text">"Llevaba años con una web hecha por mí que daba vergüenza. Ahora tengo una web seria que me diferencia de la competencia. Mis clientes lo notan y me lo dicen."</p>
+            <div class="review-author">
+              <div class="review-avatar" style="background:linear-gradient(135deg,#c9a84c,#a0782a);">
+                <img src="URL_FOTO_AUTOR" alt="Ana Ruiz">
+                <span style="position:absolute;">A</span>
+              </div>
+              <div>
+                <div class="review-name">Ana Ruiz</div>
+                <div class="review-role">Academia de Inglés · Valencia</div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-    </div>
+
+          <!-- RESEÑA 4 -->
+          <div class="review-card">
+            <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            <p class="review-text">"Muy profesionales y rápidos. En una semana teníamos la web operativa y ya en el primer mes notamos un aumento claro de reservas online. Lo recomiendo sin dudar."</p>
+            <div class="review-author">
+              <div class="review-avatar" style="background:linear-gradient(135deg,#10b981,#047857);">
+                <img src="URL_FOTO_AUTOR" alt="Laura Sánchez">
+                <span style="position:absolute;">L</span>
+              </div>
+              <div>
+                <div class="review-name">Laura Sánchez</div>
+                <div class="review-role">Gimnasio FitLife · Sevilla</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RESEÑA 5 -->
+          <div class="review-card">
+            <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            <p class="review-text">"Lo que más me sorprendió fue la atención personalizada. No es una plantilla genérica, es una web pensada para mi despacho. Los clientes me preguntan quién me la hizo."</p>
+            <div class="review-author">
+              <div class="review-avatar" style="background:linear-gradient(135deg,#6366f1,#4338ca);">
+                <img src="URL_FOTO_AUTOR" alt="Roberto Fernández">
+                <span style="position:absolute;">R</span>
+              </div>
+              <div>
+                <div class="review-name">Roberto Fernández</div>
+                <div class="review-role">Abogado Laboralista · Bilbao</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RESEÑA 6 -->
+          <div class="review-card">
+            <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            <p class="review-text">"Tenía miedo de que fuera complicado pero fue todo lo contrario. Me guiaron en cada paso y el resultado es una web preciosa que mis clientes adoran. Muy contenta."</p>
+            <div class="review-author">
+              <div class="review-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706);">
+                <img src="URL_FOTO_AUTOR" alt="Patricia Gómez">
+                <span style="position:absolute;">P</span>
+              </div>
+              <div>
+                <div class="review-name">Patricia Gómez</div>
+                <div class="review-role">Centro de Estética Aura · Zaragoza</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RESEÑA 7 -->
+          <div class="review-card">
+            <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            <p class="review-text">"Inversión que se amortiza sola. Antes no aparecía en Google, ahora recibo llamadas cada semana de clientes nuevos que me encontraron por la web. Excelente trabajo."</p>
+            <div class="review-author">
+              <div class="review-avatar" style="background:linear-gradient(135deg,#ef4444,#b91c1c);">
+                <img src="URL_FOTO_AUTOR" alt="Javier Torres">
+                <span style="position:absolute;">J</span>
+              </div>
+              <div>
+                <div class="review-name">Javier Torres</div>
+                <div class="review-role">Taller Mecánico Torres · Málaga</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RESEÑA 8 -->
+          <div class="review-card">
+            <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            <p class="review-text">"Mi consulta se ve ahora mucho más seria y profesional. Los pacientes llegan con más confianza porque ya han visto la web antes. Muy recomendable para cualquier profesional de la salud."</p>
+            <div class="review-author">
+              <div class="review-avatar" style="background:linear-gradient(135deg,#0ea5e9,#0369a1);">
+                <img src="URL_FOTO_AUTOR" alt="Marta López">
+                <span style="position:absolute;">M</span>
+              </div>
+              <div>
+                <div class="review-name">Marta López</div>
+                <div class="review-role">Psicóloga · Alicante</div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /reviews-grid -->
+      </div><!-- /reviews-viewport -->
+
+      <button class="reviews-slider-btn" id="reviews-next" aria-label="Siguiente">&#8250;</button>
+
+    </div><!-- /reviews-slider-wrap -->
   </div>
 </section>
 
@@ -2966,47 +3184,102 @@
   // ── Fade-in on scroll ──────────────────────────────────────
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        observer.unobserve(e.target);
-      }
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
     });
   }, { threshold: 0.1 });
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
+  // ── Reviews slider ─────────────────────────────────────────
+  (function() {
+    const track    = document.getElementById('reviews-track');
+    const viewport = track.parentElement;
+    const btnPrev  = document.getElementById('reviews-prev');
+    const btnNext  = document.getElementById('reviews-next');
+    const cards    = Array.from(track.children);
+    let current    = 0;
+
+    function getCols() {
+      return window.innerWidth <= 768 ? 1 : 3;
+    }
+
+    function setWidths() {
+      const cols = getCols();
+      const gap  = 24;
+      const vw   = viewport.offsetWidth;
+      const cardW = (vw - gap * (cols - 1)) / cols;
+      cards.forEach(c => { c.style.width = cardW + 'px'; });
+      track.style.gap = gap + 'px';
+      goTo(0); // reset to start on resize
+    }
+
+    function maxIndex() {
+      return Math.max(0, cards.length - getCols());
+    }
+
+    function goTo(index) {
+      current = Math.max(0, Math.min(index, maxIndex()));
+      const gap    = 24;
+      const cardW  = cards[0] ? cards[0].offsetWidth : 0;
+      const offset = current * (cardW + gap);
+      track.style.transform = 'translateX(-' + offset + 'px)';
+      btnPrev.disabled = current === 0;
+      btnNext.disabled = current === maxIndex();
+    }
+
+    btnPrev.addEventListener('click', () => goTo(current - 1));
+    btnNext.addEventListener('click', () => goTo(current + 1));
+
+    // Swipe táctil
+    let touchStartX = 0;
+    viewport.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    viewport.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) diff > 0 ? goTo(current + 1) : goTo(current - 1);
+    });
+
+    // Init
+    setWidths();
+    goTo(0);
+    window.addEventListener('resize', setWidths);
+
+    // Ocultar letra inicial del avatar si hay foto real
+    document.querySelectorAll('.review-avatar').forEach(av => {
+      const img = av.querySelector('img');
+      const span = av.querySelector('span');
+      if (!img || !span) return;
+      if (img.getAttribute('src') && !img.getAttribute('src').startsWith('URL_FOTO')) {
+        img.style.display = 'block';
+        span.style.display = 'none';
+        av.style.background = 'none';
+      } else {
+        img.style.display = 'none';
+        span.style.position = 'static';
+      }
+    });
+  })();
+
   // ── Carruseles de proyectos ────────────────────────────────
   document.querySelectorAll('.project-carousel').forEach(carousel => {
-    const track      = carousel.querySelector('.carousel-track');
-    const dotsWrap   = carousel.querySelector('.carousel-dots');
-    const btnPrev    = carousel.querySelector('.carousel-prev');
-    const btnNext    = carousel.querySelector('.carousel-next');
-    const interval   = parseInt(carousel.dataset.interval) || 3500;
+    const track    = carousel.querySelector('.carousel-track');
+    const dotsWrap = carousel.querySelector('.carousel-dots');
+    const btnPrev  = carousel.querySelector('.carousel-prev');
+    const btnNext  = carousel.querySelector('.carousel-next');
+    const interval = parseInt(carousel.dataset.interval) || 3500;
 
     const allImgs = Array.from(track.querySelectorAll('img'));
     const imgs = allImgs.filter(img => {
       const src = img.getAttribute('src') || '';
       return src && !src.startsWith('URL_CAROUSEL');
     });
-
-    allImgs.forEach(img => {
-      if (!imgs.includes(img)) img.style.display = 'none';
-    });
+    allImgs.forEach(img => { if (!imgs.includes(img)) img.style.display = 'none'; });
 
     if (imgs.length === 0) {
       track.innerHTML = '<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:rgba(255,255,255,0.2);font-family:Sora,sans-serif;font-size:0.8rem;letter-spacing:0.05em;text-transform:uppercase;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M3 16l5-5 4 4 3-3 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Pega las URLs del carrusel</div>';
-      btnPrev.style.display = 'none';
-      btnNext.style.display = 'none';
-      return;
+      btnPrev.style.display = 'none'; btnNext.style.display = 'none'; return;
     }
+    if (imgs.length === 1) { btnPrev.style.display = 'none'; btnNext.style.display = 'none'; }
 
-    if (imgs.length === 1) {
-      btnPrev.style.display = 'none';
-      btnNext.style.display = 'none';
-    }
-
-    let current = 0;
-    let timer;
-
+    let current = 0, timer;
     imgs.forEach((_, i) => {
       const dot = document.createElement('button');
       dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
@@ -3018,11 +3291,8 @@
     function goTo(index) {
       current = (index + imgs.length) % imgs.length;
       track.style.transform = 'translateX(-' + (current * 100) + '%)';
-      dotsWrap.querySelectorAll('.carousel-dot').forEach((d, i) =>
-        d.classList.toggle('active', i === current)
-      );
+      dotsWrap.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === current));
     }
-
     function next() { goTo(current + 1); }
     function prev() { goTo(current - 1); }
     function startAuto() { timer = setInterval(next, interval); }
@@ -3030,7 +3300,6 @@
 
     btnNext.addEventListener('click', () => { stopAuto(); next(); startAuto(); });
     btnPrev.addEventListener('click', () => { stopAuto(); prev(); startAuto(); });
-
     carousel.addEventListener('mouseenter', stopAuto);
     carousel.addEventListener('mouseleave', startAuto);
 
@@ -3040,7 +3309,6 @@
       const diff = touchStartX - e.changedTouches[0].clientX;
       if (Math.abs(diff) > 40) { stopAuto(); diff > 0 ? next() : prev(); startAuto(); }
     });
-
     startAuto();
   });
 </script>
