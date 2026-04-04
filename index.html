@@ -420,6 +420,7 @@
     display: flex;
     gap: 14px;
     flex-wrap: wrap;
+    grid-column: 1; /* en desktop se queda en la columna izquierda */
   }
 
   /* Hero visual */
@@ -2221,16 +2222,21 @@
     .hamburger { display: flex; }
 
     /* ── HERO móvil ── */
-    .hero-content { grid-template-columns: 1fr; gap: 36px; }
-    /* Texto primero, visual después (invertir el -1 que tenía) */
-    .hero-visual { order: 1; }
+    .hero-content {
+      grid-template-columns: 1fr;
+      gap: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Orden: 1-título/desc/tics → 2-visual flotante → 3-CTAs */
     .hero-text   { order: 0; }
+    .hero-visual { order: 1; margin-top: 32px; }
+    .hero-ctas   { order: 2; margin-top: 28px; justify-content: center; }
     /* Centrar todo el contenido del hero */
     .hero-text { text-align: center; }
     .hero-badge { margin-left: auto; margin-right: auto; }
     .hero-subtitle { margin-left: auto; margin-right: auto; }
     .hero-benefits { justify-content: center; }
-    .hero-ctas { justify-content: center; }
     .hero-floating-stat.stat-2 { display: none; }
 
     /* ── Trust badges móvil — cuadrícula 2×2 ── */
@@ -2241,39 +2247,59 @@
       gap: 10px;
       flex-wrap: unset;
     }
-    .trust-item {
+    .trust-item,
+    .trust-item:nth-child(odd),
+    .trust-item:nth-last-child(-n+2) {
       flex: unset;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
       text-align: center;
-      border-right: none;
-      border-bottom: none;
+      border: 1px solid rgba(26,127,255,0.22);
+      border-right: 1px solid rgba(26,127,255,0.22);
+      border-bottom: 1px solid rgba(26,127,255,0.22);
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 20px 12px 18px;
       gap: 6px;
       box-sizing: border-box;
       min-height: 130px;
-      /* animación base: invisible y desplazada hacia abajo */
       opacity: 0;
       transform: translateY(24px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
+      transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.5s ease;
     }
+    /* Brillo sutil diferente en cada tarjeta */
+    .trust-item-1 { animation: trust-glow-1 4s ease-in-out infinite; }
+    .trust-item-2 { animation: trust-glow-2 5s ease-in-out 1s infinite; }
+    .trust-item-3 { animation: trust-glow-3 4.5s ease-in-out 0.5s infinite; }
+    .trust-item-4 { animation: trust-glow-4 5.5s ease-in-out 1.5s infinite; }
+
+    @keyframes trust-glow-1 {
+      0%, 100% { box-shadow: 0 0 0px rgba(26,127,255,0); border-color: rgba(26,127,255,0.22); }
+      50%       { box-shadow: 0 0 10px rgba(26,127,255,0.25); border-color: rgba(26,127,255,0.5); }
+    }
+    @keyframes trust-glow-2 {
+      0%, 100% { box-shadow: 0 0 0px rgba(26,127,255,0); border-color: rgba(26,127,255,0.22); }
+      50%       { box-shadow: 0 0 12px rgba(45,155,255,0.2); border-color: rgba(45,155,255,0.45); }
+    }
+    @keyframes trust-glow-3 {
+      0%, 100% { box-shadow: 0 0 0px rgba(26,127,255,0); border-color: rgba(26,127,255,0.22); }
+      50%       { box-shadow: 0 0 8px rgba(26,127,255,0.3); border-color: rgba(26,127,255,0.55); }
+    }
+    @keyframes trust-glow-4 {
+      0%, 100% { box-shadow: 0 0 0px rgba(26,127,255,0); border-color: rgba(26,127,255,0.22); }
+      50%       { box-shadow: 0 0 14px rgba(45,155,255,0.22); border-color: rgba(45,155,255,0.42); }
+    }
+
     .trust-item.trust-visible {
       opacity: 1;
       transform: translateY(0);
     }
-    /* par 1: tarjetas 1 y 2 juntas */
     .trust-item-1.trust-visible { transition-delay: 0s; }
     .trust-item-2.trust-visible { transition-delay: 0.08s; }
-    /* par 2: tarjetas 3 y 4 con retardo */
     .trust-item-3.trust-visible { transition-delay: 0.22s; }
     .trust-item-4.trust-visible { transition-delay: 0.30s; }
 
-    .trust-item:nth-child(odd) { border-right: none; }
-    .trust-item:nth-last-child(-n+2) { border-bottom: none; }
     .trust-icon { font-size: 1.6rem; margin-bottom: 6px; flex-shrink: 0; }
     .trust-text { text-align: center; width: 100%; }
     .trust-text strong {
@@ -2291,7 +2317,11 @@
       color: var(--text-muted);
     }
 
-    /* ── Por qué elegirnos (value cards) ── */
+    /* ── CTA menú móvil: letras blancas, aspecto hero ── */
+    .mobile-menu .btn-primary.btn-whatsapp {
+      color: #fff !important;
+      margin-top: 16px;
+    }
     .value-grid { grid-template-columns: 1fr; }
     .value-card { text-align: center; }
     .value-icon { margin-left: auto; margin-right: auto; }
@@ -2394,15 +2424,6 @@
           <div class="hero-benefit">Sin tecnicismos</div>
           <div class="hero-benefit">Enfocado en resultados</div>
         </div>
-        <div class="hero-ctas">
-          <a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20información%20sobre%20mi%20web" class="btn-primary btn-whatsapp" target="_blank" rel="noopener">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="white"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.113.549 4.1 1.508 5.83L.057 23.428a.5.5 0 0 0 .515.572l5.797-1.416A11.938 11.938 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.806 9.806 0 0 1-5.006-1.367l-.358-.214-3.724.909.947-3.61-.233-.37A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z" fill="white"/></svg>
-            Contactar por WhatsApp
-          </a>
-          <a href="#proyectos" class="btn-outline">
-            Ver proyectos →
-          </a>
-        </div>
       </div>
       <div class="hero-visual">
         <div class="browser-mockup" style="position:relative;">
@@ -2469,6 +2490,17 @@
           </div>
         </div>
       </div>
+
+      <div class="hero-ctas">
+        <a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20información%20sobre%20mi%20web" class="btn-primary btn-whatsapp" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="white"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.113.549 4.1 1.508 5.83L.057 23.428a.5.5 0 0 0 .515.572l5.797-1.416A11.938 11.938 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.806 9.806 0 0 1-5.006-1.367l-.358-.214-3.724.909.947-3.61-.233-.37A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z" fill="white"/></svg>
+          Contactar por WhatsApp
+        </a>
+        <a href="#proyectos" class="btn-outline">
+          Ver proyectos →
+        </a>
+      </div>
+
     </div>
   </div>
 </section>
@@ -3215,19 +3247,11 @@
   // ── Trust badges móvil: animación escalonada por pares ─────
   if (window.innerWidth <= 768) {
     const trustObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('trust-visible');
-          trustObserver.unobserve(e.target);
-        }
-      });
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('trust-visible'); trustObserver.unobserve(e.target); } });
     }, { threshold: 0.15 });
-    document.querySelectorAll('.trust-item-1, .trust-item-2, .trust-item-3, .trust-item-4')
-      .forEach(el => trustObserver.observe(el));
+    document.querySelectorAll('.trust-item-1, .trust-item-2, .trust-item-3, .trust-item-4').forEach(el => trustObserver.observe(el));
   } else {
-    // En desktop las tarjetas siempre visibles (sin animación)
-    document.querySelectorAll('.trust-item-1, .trust-item-2, .trust-item-3, .trust-item-4')
-      .forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; });
+    document.querySelectorAll('.trust-item-1, .trust-item-2, .trust-item-3, .trust-item-4').forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; });
   }
 
   (function() {
@@ -3239,7 +3263,6 @@
     let current    = 0;
 
     function getCols() { return window.innerWidth <= 768 ? 1 : 3; }
-
     function setWidths() {
       const cols = getCols(), gap = 24, vw = viewport.offsetWidth;
       const cardW = (vw - gap * (cols - 1)) / cols;
@@ -3247,9 +3270,7 @@
       track.style.gap = gap + 'px';
       goTo(0);
     }
-
     function maxIndex() { return Math.max(0, cards.length - getCols()); }
-
     function goTo(index) {
       current = Math.max(0, Math.min(index, maxIndex()));
       const gap = 24, cardW = cards[0] ? cards[0].offsetWidth : 0;
@@ -3257,21 +3278,16 @@
       btnPrev.disabled = current === 0;
       btnNext.disabled = current === maxIndex();
     }
-
     btnPrev.addEventListener('click', () => goTo(current - 1));
     btnNext.addEventListener('click', () => goTo(current + 1));
-
     let touchStartX = 0;
     viewport.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
     viewport.addEventListener('touchend', e => {
       const diff = touchStartX - e.changedTouches[0].clientX;
       if (Math.abs(diff) > 40) diff > 0 ? goTo(current + 1) : goTo(current - 1);
     });
-
-    setWidths();
-    goTo(0);
+    setWidths(); goTo(0);
     window.addEventListener('resize', setWidths);
-
     document.querySelectorAll('.review-avatar').forEach(av => {
       const img = av.querySelector('img'), span = av.querySelector('span');
       if (!img || !span) return;
@@ -3287,17 +3303,14 @@
     const btnPrev  = carousel.querySelector('.carousel-prev');
     const btnNext  = carousel.querySelector('.carousel-next');
     const interval = parseInt(carousel.dataset.interval) || 3500;
-
-    const allImgs = Array.from(track.querySelectorAll('img'));
-    const imgs = allImgs.filter(img => { const src = img.getAttribute('src') || ''; return src && !src.startsWith('URL_CAROUSEL'); });
+    const allImgs  = Array.from(track.querySelectorAll('img'));
+    const imgs     = allImgs.filter(img => { const src = img.getAttribute('src') || ''; return src && !src.startsWith('URL_CAROUSEL'); });
     allImgs.forEach(img => { if (!imgs.includes(img)) img.style.display = 'none'; });
-
     if (imgs.length === 0) {
       track.innerHTML = '<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:rgba(255,255,255,0.2);font-family:Sora,sans-serif;font-size:0.8rem;letter-spacing:0.05em;text-transform:uppercase;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M3 16l5-5 4 4 3-3 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Pega las URLs del carrusel</div>';
       btnPrev.style.display = 'none'; btnNext.style.display = 'none'; return;
     }
     if (imgs.length === 1) { btnPrev.style.display = 'none'; btnNext.style.display = 'none'; }
-
     let current = 0, timer;
     imgs.forEach((_, i) => {
       const dot = document.createElement('button');
@@ -3306,7 +3319,6 @@
       dot.addEventListener('click', () => goTo(i));
       dotsWrap.appendChild(dot);
     });
-
     function goTo(index) {
       current = (index + imgs.length) % imgs.length;
       track.style.transform = 'translateX(-' + (current * 100) + '%)';
@@ -3316,12 +3328,10 @@
     function prev() { goTo(current - 1); }
     function startAuto() { timer = setInterval(next, interval); }
     function stopAuto()  { clearInterval(timer); }
-
     btnNext.addEventListener('click', () => { stopAuto(); next(); startAuto(); });
     btnPrev.addEventListener('click', () => { stopAuto(); prev(); startAuto(); });
     carousel.addEventListener('mouseenter', stopAuto);
     carousel.addEventListener('mouseleave', startAuto);
-
     let touchStartX = 0;
     carousel.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
     carousel.addEventListener('touchend', e => {
