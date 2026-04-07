@@ -2346,7 +2346,7 @@
       justify-content: flex-start;
       text-align: left;
     }
-    .review-text { font-size: 0.78rem; line-height: 1.55; }
+    .review-text { font-size: 0.72rem; line-height: 1.55; }
     .review-name { font-size: 0.78rem; }
     .footer-grid { grid-template-columns: 1fr; }
     .footer-bottom { flex-direction: column; text-align: center; }
@@ -3228,116 +3228,58 @@
 <script>
   const header = document.getElementById('main-header');
   window.addEventListener('scroll', () => { header.classList.toggle('scrolled', window.scrollY > 50); });
-
   function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
-
   function toggleFaq(btn) {
-    const item = btn.parentElement;
-    const wasOpen = item.classList.contains('open');
+    const item = btn.parentElement, wasOpen = item.classList.contains('open');
     document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
     if (!wasOpen) item.classList.add('open');
   }
-
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
   }, { threshold: 0.1 });
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
   if (window.innerWidth <= 768) {
-    const trustObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('trust-visible'); trustObserver.unobserve(e.target); } });
+    const to = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('trust-visible'); to.unobserve(e.target); } });
     }, { threshold: 0.15 });
-    document.querySelectorAll('.trust-item-1, .trust-item-2, .trust-item-3, .trust-item-4').forEach(el => trustObserver.observe(el));
+    document.querySelectorAll('.trust-item-1,.trust-item-2,.trust-item-3,.trust-item-4').forEach(el => to.observe(el));
   } else {
-    document.querySelectorAll('.trust-item-1, .trust-item-2, .trust-item-3, .trust-item-4').forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; });
+    document.querySelectorAll('.trust-item-1,.trust-item-2,.trust-item-3,.trust-item-4').forEach(el => { el.style.opacity='1'; el.style.transform='none'; });
   }
-
   (function() {
-    const track    = document.getElementById('reviews-track');
-    const viewport = track.parentElement;
-    const btnPrev  = document.getElementById('reviews-prev');
-    const btnNext  = document.getElementById('reviews-next');
-    const cards    = Array.from(track.children);
-    let current    = 0;
-    function getCols() { return window.innerWidth <= 768 ? 1 : 3; }
-    function setWidths() {
-      const cols = getCols(), gap = 24, vw = viewport.offsetWidth;
-      const cardW = (vw - gap * (cols - 1)) / cols;
-      cards.forEach(c => { c.style.width = cardW + 'px'; });
-      track.style.gap = gap + 'px';
-      goTo(0);
-    }
-    function maxIndex() { return Math.max(0, cards.length - getCols()); }
-    function goTo(index) {
-      current = Math.max(0, Math.min(index, maxIndex()));
-      const gap = 24, cardW = cards[0] ? cards[0].offsetWidth : 0;
-      track.style.transform = 'translateX(-' + (current * (cardW + gap)) + 'px)';
-      btnPrev.disabled = current === 0;
-      btnNext.disabled = current === maxIndex();
-    }
-    btnPrev.addEventListener('click', () => goTo(current - 1));
-    btnNext.addEventListener('click', () => goTo(current + 1));
-    let touchStartX = 0;
-    viewport.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
-    viewport.addEventListener('touchend', e => {
-      const diff = touchStartX - e.changedTouches[0].clientX;
-      if (Math.abs(diff) > 40) diff > 0 ? goTo(current + 1) : goTo(current - 1);
-    });
-    setWidths(); goTo(0);
-    window.addEventListener('resize', setWidths);
-    document.querySelectorAll('.review-avatar').forEach(av => {
-      const img = av.querySelector('img'), span = av.querySelector('span');
-      if (!img || !span) return;
-      if (img.getAttribute('src') && !img.getAttribute('src').startsWith('URL_FOTO')) {
-        img.style.display = 'block'; span.style.display = 'none'; av.style.background = 'none';
-      } else { img.style.display = 'none'; span.style.position = 'static'; }
-    });
+    const track=document.getElementById('reviews-track'),viewport=track.parentElement,btnPrev=document.getElementById('reviews-prev'),btnNext=document.getElementById('reviews-next'),cards=Array.from(track.children);
+    let current=0;
+    function getCols(){return window.innerWidth<=768?1:3;}
+    function setWidths(){const cols=getCols(),gap=24,vw=viewport.offsetWidth,cardW=(vw-gap*(cols-1))/cols;cards.forEach(c=>{c.style.width=cardW+'px';});track.style.gap=gap+'px';goTo(0);}
+    function maxIndex(){return Math.max(0,cards.length-getCols());}
+    function goTo(index){current=Math.max(0,Math.min(index,maxIndex()));const gap=24,cardW=cards[0]?cards[0].offsetWidth:0;track.style.transform='translateX(-'+(current*(cardW+gap))+'px)';btnPrev.disabled=current===0;btnNext.disabled=current===maxIndex();}
+    btnPrev.addEventListener('click',()=>goTo(current-1));
+    btnNext.addEventListener('click',()=>goTo(current+1));
+    let tx=0;
+    viewport.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+    viewport.addEventListener('touchend',e=>{const d=tx-e.changedTouches[0].clientX;if(Math.abs(d)>40)d>0?goTo(current+1):goTo(current-1);});
+    setWidths();goTo(0);window.addEventListener('resize',setWidths);
+    document.querySelectorAll('.review-avatar').forEach(av=>{const img=av.querySelector('img'),span=av.querySelector('span');if(!img||!span)return;if(img.getAttribute('src')&&!img.getAttribute('src').startsWith('URL_FOTO')){img.style.display='block';span.style.display='none';av.style.background='none';}else{img.style.display='none';span.style.position='static';}});
   })();
-
-  document.querySelectorAll('.project-carousel').forEach(carousel => {
-    const track    = carousel.querySelector('.carousel-track');
-    const dotsWrap = carousel.querySelector('.carousel-dots');
-    const btnPrev  = carousel.querySelector('.carousel-prev');
-    const btnNext  = carousel.querySelector('.carousel-next');
-    const interval = parseInt(carousel.dataset.interval) || 3500;
-    const allImgs  = Array.from(track.querySelectorAll('img'));
-    const imgs     = allImgs.filter(img => { const src = img.getAttribute('src') || ''; return src && !src.startsWith('URL_CAROUSEL'); });
-    allImgs.forEach(img => { if (!imgs.includes(img)) img.style.display = 'none'; });
-    if (imgs.length === 0) {
-      track.innerHTML = '<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:rgba(255,255,255,0.2);font-family:Sora,sans-serif;font-size:0.8rem;letter-spacing:0.05em;text-transform:uppercase;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M3 16l5-5 4 4 3-3 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Pega las URLs del carrusel</div>';
-      btnPrev.style.display = 'none'; btnNext.style.display = 'none'; return;
-    }
-    if (imgs.length === 1) { btnPrev.style.display = 'none'; btnNext.style.display = 'none'; }
-    let current = 0, timer;
-    imgs.forEach((_, i) => {
-      const dot = document.createElement('button');
-      dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-      dot.setAttribute('aria-label', 'Ir a imagen ' + (i + 1));
-      dot.addEventListener('click', () => goTo(i));
-      dotsWrap.appendChild(dot);
-    });
-    function goTo(index) {
-      current = (index + imgs.length) % imgs.length;
-      track.style.transform = 'translateX(-' + (current * 100) + '%)';
-      dotsWrap.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === current));
-    }
-    function next() { goTo(current + 1); }
-    function prev() { goTo(current - 1); }
-    function startAuto() { timer = setInterval(next, interval); }
-    function stopAuto()  { clearInterval(timer); }
-    btnNext.addEventListener('click', () => { stopAuto(); next(); startAuto(); });
-    btnPrev.addEventListener('click', () => { stopAuto(); prev(); startAuto(); });
-    carousel.addEventListener('mouseenter', stopAuto);
-    carousel.addEventListener('mouseleave', startAuto);
-    let touchStartX = 0;
-    carousel.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
-    carousel.addEventListener('touchend', e => {
-      const diff = touchStartX - e.changedTouches[0].clientX;
-      if (Math.abs(diff) > 40) { stopAuto(); diff > 0 ? next() : prev(); startAuto(); }
-    });
+  document.querySelectorAll('.project-carousel').forEach(carousel=>{
+    const track=carousel.querySelector('.carousel-track'),dotsWrap=carousel.querySelector('.carousel-dots'),btnPrev=carousel.querySelector('.carousel-prev'),btnNext=carousel.querySelector('.carousel-next'),interval=parseInt(carousel.dataset.interval)||3500;
+    const allImgs=Array.from(track.querySelectorAll('img')),imgs=allImgs.filter(img=>{const src=img.getAttribute('src')||'';return src&&!src.startsWith('URL_CAROUSEL');});
+    allImgs.forEach(img=>{if(!imgs.includes(img))img.style.display='none';});
+    if(imgs.length===0){track.innerHTML='<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:rgba(255,255,255,0.2);font-family:Sora,sans-serif;font-size:0.8rem;letter-spacing:0.05em;text-transform:uppercase;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M3 16l5-5 4 4 3-3 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Pega las URLs del carrusel</div>';btnPrev.style.display='none';btnNext.style.display='none';return;}
+    if(imgs.length===1){btnPrev.style.display='none';btnNext.style.display='none';}
+    let current=0,timer;
+    imgs.forEach((_,i)=>{const dot=document.createElement('button');dot.className='carousel-dot'+(i===0?' active':'');dot.setAttribute('aria-label','Ir a imagen '+(i+1));dot.addEventListener('click',()=>goTo(i));dotsWrap.appendChild(dot);});
+    function goTo(index){current=(index+imgs.length)%imgs.length;track.style.transform='translateX(-'+(current*100)+'%)';dotsWrap.querySelectorAll('.carousel-dot').forEach((d,i)=>d.classList.toggle('active',i===current));}
+    function next(){goTo(current+1);}function prev(){goTo(current-1);}
+    function startAuto(){timer=setInterval(next,interval);}function stopAuto(){clearInterval(timer);}
+    btnNext.addEventListener('click',()=>{stopAuto();next();startAuto();});
+    btnPrev.addEventListener('click',()=>{stopAuto();prev();startAuto();});
+    carousel.addEventListener('mouseenter',stopAuto);carousel.addEventListener('mouseleave',startAuto);
+    let tx=0;
+    carousel.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+    carousel.addEventListener('touchend',e=>{const d=tx-e.changedTouches[0].clientX;if(Math.abs(d)>40){stopAuto();d>0?next():prev();startAuto();}});
     startAuto();
   });
 </script>
-
 </body>
 </html>
